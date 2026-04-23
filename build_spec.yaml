@@ -1,0 +1,21 @@
+version: 0.1
+component: build
+timeoutInSeconds: 1000
+shell: bash
+
+steps:
+  - type: Command
+    name: Install dependencies
+    command: |
+      pip3 install -r requirements.txt
+      pip3 install -r requirements-dev.txt
+
+  - type: Command
+    name: Run unit tests
+    command: |
+      python3 -m pytest tests/unit/
+
+  - type: Command
+    name: Run integration tests
+    command: |
+      python3 -m pytest tests/integration/
